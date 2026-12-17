@@ -42,13 +42,13 @@ footer{text-align:center;color:#7d8da3;padding:36px;font-size:13px}
 @media(max-width:640px){nav{padding:12px 14px}nav a{margin-left:10px;font-size:13px}nav a[href="#how"],nav a[href="#pricing"]{display:none}.logo small{display:none}.hero{padding:44px 16px 28px}.cta,.cta2{display:block;margin:12px auto;max-width:320px}.demoBtns button{flex:1 1 30%;padding:12px 6px;font-size:13px}}
 </style></head><body>
 <nav><div class="logo">Apply<span>zly</span></div>
-<div><a href="#how">How it works</a><a href="#demo">Live Demo</a><a href="#smart">🧠 Smart Apply</a><a href="#app">Try Free</a><a href="#pricing">Pricing</a></div></nav>
+<div><a href="#how">How it works</a><a href="#demo">Live Demo</a><a href="#agent">🤖 Full Agent</a><a href="#smart">🧠 Smart Apply</a><a href="#app">Try Free</a><a href="#pricing">Pricing</a></div></nav>
 
 <div class="hero">
 <span class="pill">🇺🇸 Citizens · Green Card · H-1B · OPT · TN · L-1 · EAD — everyone welcome</span>
 <h1>Stop applying blind.<br><span class="grad">Apply smart, end to end.</span></h1>
 <p>One copilot for your whole job search — find matched jobs, check work-authorization fit, avoid ghost jobs, tailor your CV, write the recruiter email, and track every application. You approve. You submit. We do the heavy lifting.</p>
-<a class="cta" href="#app">Start Free →</a><a class="cta2" href="#demo">▶ Watch 60-sec Demo</a>
+<a class="cta" href="#agent">🤖 Agent setup — ek baar bharo →</a><a class="cta2" href="#demo">▶ Watch 60-sec Demo</a>
 </div>
 <main>
 <h2 id="how">How it works — 5 easy steps</h2>
@@ -212,6 +212,69 @@ function waShare(){const a=ANALYSIS;const msg=a?`Applyzly ne check kiya: ${a.tit
  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');}
 </script>
 
+
+<h2 id="agent">🤖 Full Agent — ek baar bharo, fir sab taiyaar</h2>
+<p class="lead">CV ya questionnaire <b>ek baar</b> bharo — profile isi browser me save hota hai (server par nahi jata). Fir Applyzly tumhare location, remote preference aur skills ke hisaab se job search taiyaar karta hai, har job ka match score, tailored CV, application pack aur recruiter email banata hai. <b>Har apply/email se pehle tumhara approve tick + tumhara click.</b></p>
+<div class="card demo" id="agentSection">
+<h3>1️⃣ One-time questionnaire (CV upload upar Smart Apply se bhi bhar sakte ho)</h3>
+<div class="grid">
+<div><label>Full name</label><input id="qName" placeholder="Your name"></div>
+<div><label>Email</label><input id="qEmail" placeholder="you@email.com"></div>
+<div><label>Phone</label><input id="qPhone" placeholder="(305) 555-0100"></div>
+<div><label>Current city / location</label><input id="qCity" placeholder="Miami, FL"></div>
+<div><label>Target roles (comma se)</label><input id="qRoles" placeholder="QA Manager, Amazon Connect Consultant"></div>
+<div><label>Skills (comma se)</label><input id="qSkills" placeholder="Amazon Connect, IVR, QA leadership"></div>
+<div><label>Work authorization</label><select id="qAuth"><option>US Citizen</option><option>Green Card Holder</option><option selected>H-1B (transfer needed)</option><option>OPT / STEM OPT</option><option>TN Visa</option><option>L-1 Visa</option><option>EAD</option><option>Other Visa</option></select></div>
+<div><label>Minimum salary ($/year)</label><input id="qSalary" type="number" placeholder="130000"></div>
+<div><label>Job type</label><select id="qType"><option>Full-time</option><option>Contract</option><option>Full-time or Contract</option></select></div>
+<div><label>Notice period</label><input id="qNotice" placeholder="2 weeks"></div>
+<div><label>Relocation?</label><select id="qReloc"><option>No — remote / local only</option><option>Yes, within Florida</option><option>Yes, anywhere in US</option></select></div>
+<div><label>LinkedIn URL (optional)</label><input id="qLinkedin" placeholder="https://linkedin.com/in/..."></div>
+</div>
+<label>Work mode preference</label>
+<div class="demoBtns">
+<label style="margin:6px"><input type="checkbox" id="qRemote" checked style="width:auto"> 🌐 Remote</label>
+<label style="margin:6px"><input type="checkbox" id="qHybrid" checked style="width:auto"> 🏢 Hybrid (local)</label>
+<label style="margin:6px"><input type="checkbox" id="qOnsite" style="width:auto"> 📍 Onsite (local)</label>
+</div>
+<label>Target companies (optional, comma se — unke career page search bhi banega)</label>
+<input id="qCompanies" placeholder="Deloitte, Slalom, NextEra Energy">
+<label>Short summary (2-3 line, sach wali)</label>
+<textarea id="qSummary" rows="3" placeholder="17+ years ..."></textarea>
+<div class="demoBtns">
+<button onclick="saveQuestionnaire()">💾 Profile save karo (isi browser me)</button>
+<button class="alt" onclick="exportProfile()">⬇️ Profile backup (JSON)</button>
+<button class="alt" onclick="deleteProfile()">🗑️ Profile delete</button>
+</div>
+<div class="out" id="qOut">Profile save karne ke baad neeche job search taiyaar ho jayega. Password/OTP yahan kabhi mat dalo — Applyzly kabhi password nahi maangta.</div>
+
+<h3 style="margin-top:26px">2️⃣ Job dhoondo — location + remote + skills ke hisaab se</h3>
+<p><small>Ye one-click search links hain (Indeed, Dice, LinkedIn, ZipRecruiter, Glassdoor, Google Jobs aur company career pages — Greenhouse/Lever/Workday). Sites ke rules ke khilaf scraping nahi hoti; link khulta hai, job pasand aaye to uska text Smart Apply me paste karo ya neeche live feed se seedha taiyaar karo.</small></p>
+<div class="demoBtns" id="searchLinks"></div>
+<button onclick="agentFindJobs()">🔍 Live matched jobs lao (public feed)</button> <span id="agentStatus"></span>
+<div id="agentJobs"></div>
+
+<h3 style="margin-top:26px">3️⃣ Har job ke liye sab taiyaar</h3>
+<p><small>Live job par <b>“🤖 Taiyaar karo”</b> dabao — fit/ghost/wage analysis, tailored CV, application pack, recruiter email draft aur tracker entry ban jayegi. Fir approve tick karke download/email/apply page kholo. Final Submit hamesha tumhara click.</small></p>
+
+<h3 style="margin-top:26px">4️⃣ Company site par profile banana — guide</h3>
+<div class="out">Workday / Greenhouse / Lever / Indeed / Dice par pehli baar apply karte waqt:
+1. Apply page par “Create account / Sign up” tum khud dabao, apna email dalo.
+2. Password apne password manager me banao aur wahi save karo — Applyzly ko password kabhi mat do, yahan password dalne ki jagah hi nahi hai.
+3. Email verification / OTP aaye to tum khud dalo — koi agent tumhari jagah OTP nahi dal sakta.
+4. Profile form me upar wala Application Pack copy-paste karo (name, phone, authorization, summary), tailored CV upload karo.
+5. Submit se pehle sab padho, fir tum Submit dabao. Tracker me status “Applied” kar do.
+Pehle se profile hai to: tum khud login karo (password manager / secure vault se), Applyzly pack taiyaar rakhega.</div>
+
+<h3 style="margin-top:26px">⛔ Sachhai — automation kya NAHI kar sakta</h3>
+<div class="out">❌ Bot se khud Submit dabana — LinkedIn/Indeed/company sites pakad leti hain, account band ho sakta hai.
+❌ CAPTCHA / “I am human” check todna.
+❌ Tumhari jagah account banana ya tum ban kar login karna (impersonation) — password/OTP sirf tumhare paas.
+❌ Bina tumhare approve tick ke email bhejna ya apply karna.
+❌ CV me jhoothi skill/experience jodna.
+✅ Jo hota hai: job dhoondhna, match score, ghost/wage check, har job ke hisaab se CV tailor, form answers, recruiter email draft, tracker — sab taiyaar, ek click tumhara.</div>
+</div>
+
 <h2 id="pricing">Simple pricing</h2>
 <div class="grid">
 <div class="card"><h3>Free</h3><div class="price">$0</div><p>Work-auth checker · Wage checker · Ghost detector</p></div>
@@ -227,7 +290,7 @@ function waShare(){const a=ANALYSIS;const msg=a?`Applyzly ne check kiya: ${a.tit
 <button onclick="localStorage.setItem('wa_alert_interest','1');this.textContent='✅ Alert interest saved — opt-in link jald aayega'" style="margin-left:8px;padding:12px 18px;border-radius:10px">WhatsApp alerts chahiye</button>
 </section>
 <a href="https://wa.me/?text=Applyzly%20try%20karo%20%E2%80%94%20work-authorization%20fit%2C%20ghost-job%20check%2C%20CV%20tailor.%20Apply%20tum%20khud%20approve%20karke%20karte%20ho%3A%20https%3A//vikrant2783.github.io/job-copilot/" target="_blank" rel="noopener" aria-label="Share on WhatsApp" style="position:fixed;right:16px;bottom:16px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:99">💬</a>
-</main><footer>SAEN Technologies prototype v3 · Built for job seekers, by a consultant with 17+ years in the field</footer>
+</main><footer>Applyzly agent prototype · Built for job seekers, by a consultant with 17+ years in the field</footer>
 <script>
 const $=id=>document.getElementById(id);
 let demoTimer=null;
@@ -284,4 +347,85 @@ function tailor(){let jd=$('jd').value.toLowerCase(),cv=$('cv').value;
  let gaps=words.filter(w=>w.length>4&&!cv.toLowerCase().includes(w)).slice(0,20);
  $('tout').textContent=`TAILORED SUMMARY — ${$('jt').value}\nSenior consultant, 17+ years in ${present.slice(0,5).join(', ')||'contact center & QA leadership'}. Proven record in conversational channels, IVR, and cloud contact center delivery.\n\n✅ Your skills this JD asks for (put first): ${present.join(', ')||'—'}\n⚠️ JD keywords missing from CV (add only if true): ${gaps.join(', ')}\n\n📧 RECRUITER EMAIL:\nSubject: Application — ${$('jt').value} | 17+ yrs Amazon Connect / Conversational AI / QA Leadership\n\nHello, I am applying for the ${$('jt').value} role. My background in ${present.slice(0,4).join(', ')} matches your requirements. Based in Miami, open to remote. Work authorization: ${$('auth').value}. Tailored CV attached — happy to discuss.`;}
 renderTracker();
-</script></body></html>
+</script>
+<script>
+// ===== Applyzly Full Agent =====
+const QF=['qName','qEmail','qPhone','qCity','qRoles','qSkills','qAuth','qSalary','qType','qNotice','qReloc','qLinkedin','qCompanies','qSummary'];
+function qProfile(){let o={};QF.forEach(id=>o[id]=$(id).value);o.qRemote=$('qRemote').checked;o.qHybrid=$('qHybrid').checked;o.qOnsite=$('qOnsite').checked;return o;}
+function saveQuestionnaire(silent){const o=qProfile();localStorage.setItem('applyzly_profile_v1',JSON.stringify(o));
+ // sync into existing tools
+ if(o.qRoles)$('roles').value=o.qRoles; if(o.qSkills)$('skills').value=o.qSkills; if(o.qAuth)$('auth').value=o.qAuth;
+ if(o.qSummary&&!$('cv').value)$('cv').value=o.qSummary;
+ buildSearchLinks();
+ if(!silent)$('qOut').innerHTML='✅ <b>Profile save ho gaya</b> — isi browser me hai, server par nahi gaya.\n👤 '+esc(o.qName)+' · 📍 '+esc(o.qCity)+' · '+(o.qRemote?'🌐 Remote ':'')+(o.qHybrid?'🏢 Hybrid ':'')+(o.qOnsite?'📍 Onsite':'')+'\nAb neeche search links / live jobs se shuru karo.';
+ return o;}
+function loadQuestionnaire(){try{const o=JSON.parse(localStorage.getItem('applyzly_profile_v1')||'null');if(!o)return false;
+ QF.forEach(id=>{if(o[id]!=null)$(id).value=o[id];});$('qRemote').checked=!!o.qRemote;$('qHybrid').checked=!!o.qHybrid;$('qOnsite').checked=!!o.qOnsite;
+ saveQuestionnaire(true);$('qOut').innerHTML='✅ <b>Saved profile mil gaya</b> — dobara bharne ki zaroorat nahi. Badalna ho to edit karke save karo.';return true;}catch(e){return false;}}
+function exportProfile(){const blob=new Blob([JSON.stringify(qProfile(),null,2)],{type:'application/json'});const u=URL.createObjectURL(blob);
+ const l=document.createElement('a');l.href=u;l.download='applyzly-profile.json';l.click();URL.revokeObjectURL(u);}
+function deleteProfile(){localStorage.removeItem('applyzly_profile_v1');$('qOut').textContent='🗑️ Profile is browser se delete ho gaya.';}
+function esc(t){return String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function buildSearchLinks(){const o=qProfile();const role=(o.qRoles||'').split(',')[0].trim()||'QA Manager';
+ const city=o.qCity||'Miami, FL';const q=encodeURIComponent(role),l=encodeURIComponent(o.qRemote?'Remote':city),lc=encodeURIComponent(city);
+ const links=[
+  ['Indeed',`https://www.indeed.com/jobs?q=${q}&l=${l}${o.qRemote?'&remotejob=1':''}`],
+  ['Dice',`https://www.dice.com/jobs?q=${q}&location=${l}`],
+  ['LinkedIn',`https://www.linkedin.com/jobs/search/?keywords=${q}&location=${lc}${o.qRemote?'&f_WT=2':''}`],
+  ['ZipRecruiter',`https://www.ziprecruiter.com/jobs-search?search=${q}&location=${l}`],
+  ['Glassdoor',`https://www.glassdoor.com/Job/jobs.htm?sc.keyword=${q}`],
+  ['Google Jobs',`https://www.google.com/search?q=${encodeURIComponent(role+' jobs '+(o.qRemote?'remote':city))}&ibp=htl;jobs`],
+  ['Greenhouse careers',`https://www.google.com/search?q=${encodeURIComponent('site:boards.greenhouse.io '+role)}`],
+  ['Lever careers',`https://www.google.com/search?q=${encodeURIComponent('site:jobs.lever.co '+role)}`],
+  ['Workday careers',`https://www.google.com/search?q=${encodeURIComponent('site:myworkdayjobs.com '+role)}`],
+ ];
+ (o.qCompanies||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,5).forEach(c=>{
+  links.push([c+' careers',`https://www.google.com/search?q=${encodeURIComponent(c+' careers '+role)}`]);});
+ $('searchLinks').innerHTML=links.map(([n,u])=>`<a class="cta2" style="margin:6px 4px;padding:11px 16px;font-size:14px" href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join('');}
+let AGENTJOBS=[];
+async function agentFindJobs(){saveQuestionnaire(true);const o=qProfile();
+ $('agentStatus').textContent='Live jobs la raha hoon...';let all=[];
+ try{let d=await(await fetch('https://remotive.com/api/remote-jobs?limit=100')).json();
+  (d.jobs||[]).forEach(j=>all.push({title:j.title,company:j.company_name,url:j.url,salary:j.salary||'',desc:(j.description||'').replace(/<[^>]+>/g,' '),loc:j.candidate_required_location||'Remote',src:'Remotive'}));}catch(e){}
+ try{let d=await(await fetch('https://jobicy.com/api/v2/remote-jobs?count=50&geo=usa')).json();
+  (d.jobs||[]).forEach(j=>all.push({title:j.jobTitle,company:j.companyName,url:j.url,salary:j.annualSalaryMin?('$'+j.annualSalaryMin+'-$'+j.annualSalaryMax):'',desc:j.jobExcerpt||'',loc:j.jobGeo||'Remote',src:'Jobicy'}));}catch(e){}
+ // match scoring: skills + roles + remote/location + salary floor
+ const cityWord=(o.qCity||'').split(',')[0].trim().toLowerCase();
+ let out=all.map(j=>{let sc=score(j);let bonus=0,why=[];
+   if(o.qRemote&&/remote|worldwide|usa|united states/i.test(j.loc)){bonus+=10;why.push('🌐 Remote fit');}
+   if(cityWord&&(j.loc||'').toLowerCase().includes(cityWord)){bonus+=10;why.push('📍 Local');}
+   const salNum=parseInt(String(j.salary).replace(/[^0-9]/g,''))||0;
+   if(o.qSalary&&salNum&&salNum>=+o.qSalary){bonus+=5;why.push('💰 Salary floor ok');}
+   return{...j,score:Math.min(100,sc.score+bonus),hits:sc.hits,why};})
+  .filter(j=>j.score>=20).sort((a,b)=>b.score-a.score).slice(0,25);
+ AGENTJOBS=out;
+ $('agentStatus').textContent=out.length+' matched jobs ('+all.length+' live listings me se) — score = skills + role + remote/location';
+ $('agentJobs').innerHTML=out.map((j,i)=>{let[tag,cls,prob]=sponsor(j.desc+' '+j.title);let g=ghost(j);
+  return `<div class="job"><span class="score">${j.score}% match</span><b>${esc(j.title)}</b><br>${esc(j.company)} · ${esc(j.loc)} · ${esc(j.salary||'salary not listed')} · ${esc(j.src)}<br>
+  <span class="tag ${cls}">${tag} (${prob}%)</span><span class="tag ${g>=50?'bad':g>=30?'warn':'good'}">👻 Ghost ${g}%</span>
+  ${j.why.map(w=>`<span class="tag good">${w}</span>`).join('')}${j.hits.map(h=>`<span class="tag">${esc(h)}</span>`).join('')}<br>
+  <button onclick="prepareJob(${i})">🤖 Taiyaar karo — CV + pack + email</button>
+  <a href="${j.url}" target="_blank" rel="noopener">Job kholo ↗</a></div>`;}).join('')
+  ||'<p>Match nahi mila — roles/skills thoda chauda karo, ya upar search links use karo.</p>';}
+function prepareJob(i){const j=AGENTJOBS[i];if(!j)return;
+ $('jobUrl').value=j.url;$('jobTitle2').value=j.title;$('jobCompany').value=j.company;
+ $('jobDesc2').value=(j.desc||'').slice(0,6000);
+ const salNum=parseInt(String(j.salary).replace(/[^0-9]/g,''))||0;if(salNum)$('jobSalary').value=salNum;
+ $('approve').checked=false; // har job ke liye naya approve — human gate
+ analyzeJob();
+ document.getElementById('smart').scrollIntoView({behavior:'smooth'});
+ $('packOut').textContent+='\n\n🤖 Agent ne sab taiyaar kar diya: analysis upar, pack yahan. Ab approve tick karo, fir Tailored CV download / Recruiter email / Apply page — final Submit tumhara click.';}
+// CV upload se questionnaire auto-fill
+const _showProfile=showProfile;
+showProfile=function(p){_showProfile(p);
+ if(p.name&&p.name!=='Your Name')$('qName').value=p.name;
+ if(p.email)$('qEmail').value=p.email; if(p.phone)$('qPhone').value=p.phone;
+ if(p.skills&&p.skills.length)$('qSkills').value=p.skills.join(', ');
+ if(p.auth&&!/Not stated/.test(p.auth))$('qAuth').value=p.auth;
+ saveQuestionnaire(true);
+ $('qOut').innerHTML='✅ <b>CV se profile bhar kar save kar diya</b> — location/remote preference upar check karke save karo, fir job search ready hai.';};
+QF.forEach(id=>$(id).addEventListener('change',()=>saveQuestionnaire(true)));
+['qRemote','qHybrid','qOnsite'].forEach(id=>$(id).addEventListener('change',()=>saveQuestionnaire(true)));
+if(!loadQuestionnaire())buildSearchLinks();
+</script>
+</body></html>

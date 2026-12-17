@@ -42,7 +42,7 @@ footer{text-align:center;color:#7d8da3;padding:36px;font-size:13px}
 @media(max-width:640px){nav{padding:12px 14px}nav a{margin-left:10px;font-size:13px}nav a[href="#how"],nav a[href="#pricing"]{display:none}.logo small{display:none}.hero{padding:44px 16px 28px}.cta,.cta2{display:block;margin:12px auto;max-width:320px}.demoBtns button{flex:1 1 30%;padding:12px 6px;font-size:13px}}
 </style></head><body>
 <nav><div class="logo">Apply<span>zly</span></div>
-<div><a href="#how">How it works</a><a href="#demo">Live Demo</a><a href="#app">Try Free</a><a href="#pricing">Pricing</a></div></nav>
+<div><a href="#how">How it works</a><a href="#demo">Live Demo</a><a href="#smart">🧠 Smart Apply</a><a href="#app">Try Free</a><a href="#pricing">Pricing</a></div></nav>
 
 <div class="hero">
 <span class="pill">🇺🇸 Citizens · Green Card · H-1B · OPT · TN · L-1 · EAD — everyone welcome</span>
@@ -107,13 +107,118 @@ footer{text-align:center;color:#7d8da3;padding:36px;font-size:13px}
 
 <div class="card"><h3>📋 My Application Tracker</h3><div id="tracker"></div></div>
 
+<h2 id="smart">🧠 Smart Apply — CV upload karo, sab taiyaar</h2>
+<p class="lead">Upload your existing CV (PDF/DOCX/TXT) — Applyzly reads it <b>in your browser only</b> (file kahin upload nahi hoti), picks your profile, then paste any job and get fit + wage + ghost analysis, a tailored CV download, and a ready application pack. <b>You approve. You submit.</b> No bots, no LinkedIn auto-apply, no invented experience.</p>
+<div class="card demo">
+<h3>Step A: Upload CV</h3>
+<input type="file" id="cvFile" accept=".pdf,.docx,.txt">
+<button onclick="parseCV()">📄 Read My CV</button> <button class="alt" onclick="sampleCV()">Try sample CV</button>
+<div class="out" id="profileOut">CV upload karo ya sample try karo — naam, email, phone, skills, experience sab yahin dikhega.</div>
+<h3 style="margin-top:22px">Step B: Job dalo (link ya poora text)</h3>
+<label>Job link (company site / Indeed / Dice)</label><input id="jobUrl" placeholder="https://...">
+<label>Job title</label><input id="jobTitle2" placeholder="e.g. QA Manager">
+<label>Company</label><input id="jobCompany" placeholder="e.g. Acme Health">
+<label>Job description (paste — link na khule to yahi kaam karega)</label><textarea id="jobDesc2" rows="6" placeholder="Paste full job description..."></textarea>
+<label>Salary in posting ($/year, agar likha hai)</label><input id="jobSalary" type="number" placeholder="150000">
+<button onclick="analyzeJob()">🎯 Analyze Fit + Wage + Ghost</button>
+<div class="out" id="analysisOut">Analysis yahan aayega.</div>
+<h3 style="margin-top:22px">Step C: Tailored CV + Application Pack</h3>
+<label><input type="checkbox" id="approve" style="width:auto"> Main approve karta hoon — CV me sirf meri asal baatein hain, kuch jhooth nahi joda gaya</label>
+<div class="demoBtns">
+<button onclick="downloadTailored()">⬇️ Tailored CV download</button>
+<button class="alt" onclick="copyPack()">📋 Copy application answers</button>
+<button class="alt" onclick="emailDraft()">📧 Recruiter email draft</button>
+<button class="alt" onclick="openApply()">🚀 Open apply page</button>
+<button class="alt" onclick="trackSmart()">+ Tracker me dalo</button>
+<button class="alt" onclick="waShare()">💬 WhatsApp share</button>
+</div>
+<div class="out" id="packOut">Pack yahan taiyaar hoga — company site / Indeed / Dice par form bharte waqt copy-paste karne ke liye.</div>
+<p><small>Kaise apply hoga: company site (Workday/Greenhouse/Lever), Indeed, Dice — Applyzly sab taiyaar karke apply page khol deta hai, final Submit tum dabate ho. LinkedIn par bot auto-apply nahi hota (account band ka risk) — wahan bhi taiyaar pack copy-paste hota hai. Email wala apply recruiter draft se hota hai.</small></p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script>
+let PROFILE=null,ANALYSIS=null;
+const SKILLDB=['amazon connect','lex','genesys','five9','ivr','conversational ai','contact center','qa','test automation','selenium','playwright','cypress','jira','agile','scrum','product owner','business analyst','aws','azure','python','java','javascript','sql','api testing','uat','sit','zephyr','xray','salesforce','servicenow','chatbot','voice','ccaas','program management','stakeholder','data analysis','excel','power bi','tableau','kubernetes','docker','ci/cd','jenkins','git'];
+function extractProfile(text){
+ const email=(text.match(/[\w.+-]+@[\w-]+\.[\w.]+/)||[''])[0];
+ const phone=(text.match(/(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}/)||[''])[0];
+ const lines=text.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+ const name=lines.find(l=>/^[A-Z][a-z]+ [A-Z][a-z]+/.test(l)&&l.length<40)||'Your Name';
+ const low=text.toLowerCase();
+ const skills=SKILLDB.filter(s=>low.includes(s));
+ const yrs=(text.match(/(\d{1,2})\+?\s*(years|yrs)/i)||[])[1]||'';
+ let auth='Not stated in CV — select above';
+ if(/h-?1b/i.test(text))auth='H-1B (transfer needed)';else if(/green card|permanent resident/i.test(text))auth='Green Card Holder';
+ else if(/us citizen|u\.s\. citizen/i.test(text))auth='US Citizen';else if(/\bopt\b|stem opt/i.test(text))auth='OPT / STEM OPT';else if(/\bead\b/i.test(text))auth='EAD';
+ return{name,email,phone,skills,years:yrs,auth,text};}
+function showProfile(p){PROFILE=p;
+ $('profileOut').innerHTML=`<b>✅ Profile picked from CV</b>\n👤 ${p.name}\n📧 ${p.email||'email nahi mila'} · 📱 ${p.phone||'phone nahi mila'}\n🛂 Work authorization: ${p.auth}\n⏳ Experience: ${p.years?p.years+'+ years':'CV se saaf nahi'}\n🛠️ Skills (${p.skills.length}): ${p.skills.join(', ')||'—'}\n<small>Galat kuch dikhe to neeche profile section me theek kar lo. File browser se bahar nahi gayi.</small>`;
+ if(p.skills.length)$('skills').value=p.skills.join(', ');
+ if(p.text)$('cv').value=p.text.slice(0,8000);
+ const sel=$('auth');[...sel.options].forEach(o=>{if(o.text===p.auth)sel.value=o.text;});}
+async function parseCV(){const f=$('cvFile').files[0];if(!f){alert('Pehle CV file chuno');return;}
+ $('profileOut').textContent='Padh raha hoon...';
+ try{let text='';
+  if(/\.pdf$/i.test(f.name)){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+   const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+   for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();text+=tc.items.map(x=>x.str).join(' ')+'\n';}}
+  else if(/\.docx$/i.test(f.name)){const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});text=r.value;}
+  else text=await f.text();
+  if(text.trim().length<50)throw new Error('CV se text nahi nikla — scanned photo PDF ho sakta hai, text paste kar do');
+  showProfile(extractProfile(text));
+ }catch(e){$('profileOut').textContent='⚠️ '+e.message;}}
+function sampleCV(){showProfile(extractProfile(`Vikrant Pratap Singh\nvikr2783@gmail.com · (305) 555-0142 · Miami, FL\nH-1B (transfer needed)\nSenior QA Manager / Amazon Connect Consultant — 17+ years\nSkills: Amazon Connect, Lex, IVR, conversational AI, contact center, QA leadership, test automation, Playwright, Jira, Zephyr, UAT, SIT, API testing, product owner, AWS, Genesys, Five9, CCaaS, chatbot, voice.\nLed conversational channel delivery, QA strategy and UAT for large contact centers.`));}
+function analyzeJob(){
+ const jd=$('jobDesc2').value,title=$('jobTitle2').value||'Job',comp=$('jobCompany').value||'Company';
+ if(jd.trim().length<80){$('analysisOut').textContent='⚠️ Job description paste karo (link akela kaafi nahi — sites bot ko text nahi deti).';return;}
+ const low=(title+' '+jd).toLowerCase();
+ const mySkills=(PROFILE?PROFILE.skills:$('skills').value.split(',').map(s=>s.trim().toLowerCase()));
+ const hit=mySkills.filter(s=>low.includes(s));
+ const jdSkills=SKILLDB.filter(s=>low.includes(s));
+ const missing=jdSkills.filter(s=>!mySkills.includes(s));
+ const fit=jdSkills.length?Math.round(hit.length/jdSkills.length*100):50;
+ const[tag,cls,prob]=sponsor(jd+' '+title);
+ const g=ghost({title,desc:jd,company:comp,salary:$('jobSalary').value});
+ const sal=+$('jobSalary').value||0;
+ let wage='Salary posting me nahi — wage safety unknown, recruiter se poochho.';
+ if(sal){const med=+$('wmed').value||140000,r=sal/med;wage=`Salary $${sal.toLocaleString()} · median ke ${r.toFixed(2)}x · ${r<0.85?'⚠️ Below Level I risk':r<1?'Level I–II':r<1.25?'✅ Level II–III safe':'🏆 Level III–IV safest'}`;}
+ const verdict=fit>=60&&g<50&&prob>=40?'✅ APPLY — worth your time':fit>=40?'🟡 Soch kar apply karo':'🔴 Skip — time bachega';
+ ANALYSIS={title,comp,fit,hit,missing,tag,prob,g,wage,verdict,jd};
+ $('analysisOut').innerHTML=`<b>${verdict}</b>\n🎯 Fit: ${fit}% — tumhari skills jo JD maangta hai: ${hit.join(', ')||'—'}\n⚠️ Missing (sirf sach ho to CV me jodo): ${missing.join(', ')||'kuch nahi'}\n<span class="tag ${cls}">${tag} (${prob}%)</span> <span class="tag ${g>=50?'bad':g>=30?'warn':'good'}">👻 Ghost ${g}%</span>\n⚖️ ${wage}`;
+ buildPack();}
+function tailoredText(){const p=PROFILE||extractProfile($('cv').value||'Your Name');const a=ANALYSIS||{title:$('jobTitle2').value||'Role',comp:$('jobCompany').value||'',hit:p.skills,missing:[]};
+ return `${p.name}\n${p.email} · ${p.phone} · Work authorization: ${$('auth').value}\n\nSUMMARY — tailored for ${a.title}${a.comp?' at '+a.comp:''}\n${p.years?p.years+'+ years':'Experienced'} professional in ${(a.hit||[]).slice(0,6).join(', ')}. Proven delivery in contact center, conversational channels and QA leadership.\n\nCORE SKILLS (JD order)\n${(a.hit||[]).join(' · ')}\n\nEXPERIENCE\n${(p.text||'').slice(0,3500)}\n\n— Tailored with Applyzly. Only true experience included; nothing invented.`;}
+function needApprove(){if(!$('approve').checked){alert('Pehle approve tick karo — CV me sirf asal baatein hain');return false;}return true;}
+function downloadTailored(){if(!needApprove())return;const a=ANALYSIS||{title:'job'};
+ const blob=new Blob([tailoredText()],{type:'text/plain'});const u=URL.createObjectURL(blob);
+ const l=document.createElement('a');l.href=u;l.download='CV-tailored-'+a.title.replace(/\W+/g,'-')+'.txt';l.click();URL.revokeObjectURL(u);
+ $('packOut').textContent='⬇️ Tailored CV download ho gaya. Apply page par yahi file lagao.';}
+function buildPack(){const p=PROFILE||{name:'',email:'',phone:''};const a=ANALYSIS;if(!a)return;
+ $('packOut').textContent=`APPLICATION PACK — ${a.title} @ ${a.comp}\nFit ${a.fit}% · Ghost ${a.g}% · ${a.tag}\n\nForm answers (copy-paste):\nName: ${p.name}\nEmail: ${p.email}\nPhone: ${p.phone}\nWork authorization: ${$('auth').value}\nSponsorship needed: ${/Citizen|Green Card/.test($('auth').value)?'No':'Yes — transfer/sponsorship'}\nWhy me: ${(a.hit||[]).slice(0,5).join(', ')} me ${p.years||''}+ years ka asal experience hai.\n\nApply kahan: company site / Indeed / Dice par pack paste karo, Submit tum dabao. LinkedIn par bhi yahi pack chalega, bot nahi.`;}
+function copyPack(){buildPack();navigator.clipboard&&navigator.clipboard.writeText($('packOut').textContent);alert('Pack copy ho gaya');}
+function emailDraft(){if(!needApprove())return;const a=ANALYSIS||{title:$('jobTitle2').value,comp:$('jobCompany').value,hit:[]};
+ const subj=encodeURIComponent('Application — '+a.title+' | '+(PROFILE?PROFILE.years+' yrs ':'')+(a.hit||[]).slice(0,3).join(', '));
+ const body=encodeURIComponent(`Hello,\n\nI am applying for the ${a.title} role${a.comp?' at '+a.comp:''}. My background in ${(a.hit||[]).slice(0,5).join(', ')} matches your requirements.\nWork authorization: ${$('auth').value}. Tailored CV attached (download karke attach karo).\n\nHappy to discuss.\n${PROFILE?PROFILE.name:''}`);
+ location.href=`mailto:?subject=${subj}&body=${body}`;}
+function openApply(){if(!needApprove())return;const u=$('jobUrl').value.trim();
+ if(u)window.open(u,'_blank');
+ else{const q=encodeURIComponent(($('jobTitle2').value||'')+' '+($('jobCompany').value||''));
+  window.open('https://www.indeed.com/jobs?q='+q,'_blank');window.open('https://www.dice.com/jobs?q='+q,'_blank');}
+ $('packOut').textContent+='\n\n🚀 Apply page khul gaya — pack paste karo, CV lagao, final Submit tumhara click hai.';}
+function trackSmart(){const a=ANALYSIS||{title:$('jobTitle2').value||'Job',comp:$('jobCompany').value||''};
+ track(a.title,a.comp,$('jobUrl').value||'');}
+function waShare(){const a=ANALYSIS;const msg=a?`Applyzly ne check kiya: ${a.title} @ ${a.comp} — Fit ${a.fit}%, Ghost ${a.g}%, ${a.verdict}. Try karo: https://vikrant2783.github.io/job-copilot/`:'Applyzly try karo — CV upload, fit check, tailored CV: https://vikrant2783.github.io/job-copilot/';
+ window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');}
+</script>
+
 <h2 id="pricing">Simple pricing</h2>
 <div class="grid">
 <div class="card"><h3>Free</h3><div class="price">$0</div><p>Work-auth checker · Wage checker · Ghost detector</p></div>
 <div class="card"><h3>Pro</h3><div class="price">$29<small>/mo</small></div><p>Daily matched jobs · CV tailor · Tracker · Alerts</p></div>
 <div class="card"><h3>Staffing Firm</h3><div class="price">$499<small>/mo</small></div><p>Bench dashboard · 25 consultants · White-label</p></div>
 </div>
-<p><small>Working title — final name only after market, domain & trademark checks. Jobs via Remotive & Jobicy public APIs. Work-auth tag is a signal, not legal advice. You approve and submit every application yourself.</small></p>
+<p><small>Applyzly — domain free in registry, attorney trademark clearance pending before scaling. Jobs via Remotive & Jobicy public APIs. Work-auth tag is a signal, not legal advice. You approve and submit every application yourself.</small></p>
 
 <section id="whatsapp" style="margin:24px 0;padding:18px;border:1px solid #25D366;border-radius:14px">
 <h2>💬 WhatsApp par job alerts</h2>

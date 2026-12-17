@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ApplySarthi (working title) — Your Job Application Copilot</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;margin:0;background:#060a13;color:#eaf0f8;line-height:1.55}
+nav{position:sticky;top:0;z-index:9;background:#060a13cc;backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid #ffffff14}
+.logo{font-weight:900;font-size:20px}.logo span{color:#22c55e}
+nav a{color:#c7d2e0;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{padding:70px 20px 40px;text-align:center;background:radial-gradient(900px 450px at 15% 0%,#22c55e33,transparent),radial-gradient(800px 400px at 90% 0%,#38bdf833,transparent)}
+.pill{display:inline-block;background:#22c55e22;color:#4ade80;border:1px solid #22c55e55;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:700}
+.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.08;margin:18px 0}
+.grad{background:linear-gradient(90deg,#22c55e,#38bdf8,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#a9b8ca;max-width:740px;margin:auto;font-size:18px}
+.cta{display:inline-block;margin:24px 6px 0;background:#22c55e;color:#04150a;font-weight:800;padding:15px 30px;border-radius:14px;text-decoration:none;font-size:16px}
+.cta2{display:inline-block;margin:24px 6px 0;background:#ffffff12;color:#fff;font-weight:700;padding:15px 30px;border-radius:14px;text-decoration:none;border:1px solid #ffffff2a}
+main{max-width:1060px;margin:auto;padding:20px}
+h2{font-size:clamp(24px,4vw,36px);text-align:center;margin:54px 0 8px}
+.lead{text-align:center;color:#a9b8ca;max-width:680px;margin:0 auto 26px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.step{background:#0d1526;border:1px solid #ffffff14;border-radius:18px;padding:20px;text-align:center}
+.step .n{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#38bdf8);color:#04150a;font-weight:900;display:flex;align-items:center;justify-content:center;margin:auto}
+.step h3{margin:12px 0 6px;font-size:16px}.step p{color:#a9b8ca;font-size:13px;margin:0}
+.card{background:#0d1526;border:1px solid #ffffff14;border-radius:20px;padding:24px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.feat h3{margin:8px 0}.feat p{color:#a9b8ca;font-size:14px}.ico{font-size:28px}
+label{font-size:13px;color:#93a5bb;display:block;margin-top:12px;font-weight:600}
+input,textarea,select{width:100%;padding:12px;border-radius:11px;border:1px solid #263449;background:#0a1120;color:#eaf0f8;font-size:15px}
+button{background:#22c55e;color:#04150a;border:0;padding:13px 22px;border-radius:12px;font-weight:800;cursor:pointer;margin-top:14px;font-size:15px}
+button.alt{background:#1c2a42;color:#eaf0f8}
+.job{border:1px solid #263449;border-radius:14px;padding:15px;margin:11px 0;background:#0a1120}
+.score{float:right;background:#14532d;padding:4px 12px;border-radius:20px;font-weight:800}
+.tag{display:inline-block;background:#1c2a42;padding:2px 10px;border-radius:12px;font-size:12px;margin:2px}
+.good{background:#14532d}.bad{background:#7f1d1d}.warn{background:#713f12}
+a{color:#38bdf8}small{color:#7d8da3}.price{font-size:36px;font-weight:900}
+.out{background:#0a1120;border:1px solid #263449;border-radius:14px;padding:16px;margin-top:14px;white-space:pre-wrap}
+.demo{background:linear-gradient(160deg,#0d1f16,#0d1526);border:1px solid #22c55e44}
+.demoBtns{display:flex;gap:8px;flex-wrap:wrap}.demoBtns button{margin-top:8px}
+.bar{height:10px;background:#1c2a42;border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#38bdf8);transition:width .6s}
+footer{text-align:center;color:#7d8da3;padding:36px;font-size:13px}
+.demoBtns button.on{background:#38bdf8;color:#04121f;outline:2px solid #fff3}
+@media(max-width:640px){nav{padding:12px 14px}nav a{margin-left:10px;font-size:13px}nav a[href="#how"],nav a[href="#pricing"]{display:none}.logo small{display:none}.hero{padding:44px 16px 28px}.cta,.cta2{display:block;margin:12px auto;max-width:320px}.demoBtns button{flex:1 1 30%;padding:12px 6px;font-size:13px}}
+</style></head><body>
+<nav><div class="logo">Apply<span>Sarthi</span> <small>(working title)</small></div>
+<div><a href="#how">How it works</a><a href="#demo">Live Demo</a><a href="#app">Try Free</a><a href="#pricing">Pricing</a></div></nav>
+
+<div class="hero">
+<span class="pill">🇺🇸 Citizens · Green Card · H-1B · OPT · TN · L-1 · EAD — everyone welcome</span>
+<h1>Stop applying blind.<br><span class="grad">Apply smart, end to end.</span></h1>
+<p>One copilot for your whole job search — find matched jobs, check work-authorization fit, avoid ghost jobs, tailor your CV, write the recruiter email, and track every application. You approve. You submit. We do the heavy lifting.</p>
+<a class="cta" href="#app">Start Free →</a><a class="cta2" href="#demo">▶ Watch 60-sec Demo</a>
+</div>
+<main>
+<h2 id="how">How it works — 5 easy steps</h2>
+<p class="lead">No bots. No account-ban risk. No fake promises. Just a copilot that prepares everything and lets you decide.</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>Your Profile</h3><p>Roles, skills, work authorization, CV — once.</p></div>
+<div class="step"><div class="n">2</div><h3>Matched Jobs</h3><p>Live jobs scored against your profile.</p></div>
+<div class="step"><div class="n">3</div><h3>Fit Check</h3><p>Work-auth signal + ghost-job score + wage safety.</p></div>
+<div class="step"><div class="n">4</div><h3>CV Tailored</h3><p>ATS keywords, summary & recruiter email ready.</p></div>
+<div class="step"><div class="n">5</div><h3>Track & Win</h3><p>Pipeline from Applied → Interview → Offer.</p></div>
+</div>
+
+<h2 id="demo">▶ Live Demo — see it end to end</h2>
+<p class="lead">Sample walkthrough with a real-style job. Click each step.</p>
+<div class="card demo">
+<div class="demoBtns">
+<button id="playDemo" onclick="playDemo()" style="background:#38bdf8">▶ Play full demo</button>
+<button data-demo="1" onclick="demoStep(1)">1. Job Found</button>
+<button data-demo="2" onclick="demoStep(2)">2. Fit Check</button>
+<button data-demo="3" onclick="demoStep(3)">3. CV Tailored</button>
+<button data-demo="4" onclick="demoStep(4)">4. Email Ready</button>
+<button data-demo="5" onclick="demoStep(5)">5. Tracked</button>
+</div>
+<div class="bar" aria-hidden="true"><i id="demoBar" style="width:0%"></i></div>
+<div class="out" id="demoOut">👆 Tap “▶ Play full demo” and watch the whole journey, or click any step yourself.</div>
+</div>
+
+<h2>Why people will love it</h2>
+<div class="grid">
+<div class="card feat"><div class="ico">🛂</div><h3>Work-Authorization Fit</h3><p>Citizen, green card, H-1B transfer, OPT, TN, L-1, EAD — know before you apply.</p></div>
+<div class="card feat"><div class="ico">👻</div><h3>Ghost Job Detector</h3><p>Skip postings that aren't real. Save your time for real openings.</p></div>
+<div class="card feat"><div class="ico">⚖️</div><h3>Wage-Level Safety</h3><p>See where an offer stands under the 2027 wage rule.</p></div>
+<div class="card feat"><div class="ico">✂️</div><h3>CV Tailor per Job</h3><p>The right keywords, in the right order, for every application.</p></div>
+<div class="card feat"><div class="ico">🏢</div><h3>For Staffing Firms</h3><p>Bench-to-billing dashboard for every consultant, live.</p></div>
+<div class="card feat"><div class="ico">🎙️</div><h3>Voice Interview Coach</h3><p>Hindi/English mock interviews. Coming soon.</p></div>
+</div>
+
+<div class="card" id="app"><h3>Try it free — Step 1: Your Profile</h3>
+<label>Target roles</label><input id="roles" value="QA Manager, QA Lead, Amazon Connect, Product Owner, IVR, Conversational AI, Business Analyst">
+<label>Skills</label><input id="skills" value="Amazon Connect, IVR, conversational AI, QA leadership, contact center, Lex, Genesys, Five9, test strategy, product ownership">
+<label>Your work authorization</label><select id="auth"><option>US Citizen</option><option>Green Card Holder</option><option>H-1B (transfer needed)</option><option>OPT / STEM OPT</option><option>TN Visa</option><option>L-1 Visa</option><option>EAD</option><option>Other Visa</option></select>
+<label>CV text (paste)</label><textarea id="cv" rows="5" placeholder="Paste your CV here..."></textarea>
+<button onclick="saveProfile()">Save Profile</button> <span id="saved"></span></div>
+
+<div class="card"><h3>Step 2: Live Matched Jobs</h3>
+<button onclick="searchJobs()">🔍 Find My Jobs</button> <span id="status"></span><div id="jobs"></div></div>
+
+<div class="card"><h3>⚖️ Wage-Level Safety Checker</h3>
+<label>Offer salary ($/year)</label><input id="wsal" type="number" value="150000">
+<label>Market median for the role ($/year)</label><input id="wmed" type="number" value="140000">
+<button onclick="wageCheck()">Check Safety</button><div class="out" id="wout">Enter a salary to see how safe the offer looks.</div></div>
+
+<div class="card"><h3>✂️ CV Tailor + Recruiter Email</h3>
+<label>Job title</label><input id="jt"><label>Job description</label><textarea id="jd" rows="5"></textarea>
+<button onclick="tailor()">Tailor My CV</button><div class="out" id="tout"></div></div>
+
+<div class="card"><h3>📋 My Application Tracker</h3><div id="tracker"></div></div>
+
+<h2 id="pricing">Simple pricing</h2>
+<div class="grid">
+<div class="card"><h3>Free</h3><div class="price">$0</div><p>Work-auth checker · Wage checker · Ghost detector</p></div>
+<div class="card"><h3>Pro</h3><div class="price">$29<small>/mo</small></div><p>Daily matched jobs · CV tailor · Tracker · Alerts</p></div>
+<div class="card"><h3>Staffing Firm</h3><div class="price">$499<small>/mo</small></div><p>Bench dashboard · 25 consultants · White-label</p></div>
+</div>
+<p><small>Working title — final name only after market, domain & trademark checks. Jobs via Remotive & Jobicy public APIs. Work-auth tag is a signal, not legal advice. You approve and submit every application yourself.</small></p>
+
+<section id="whatsapp" style="margin:24px 0;padding:18px;border:1px solid #25D366;border-radius:14px">
+<h2>💬 WhatsApp par job alerts</h2>
+<p>Matched jobs aur follow-up reminder WhatsApp par paane ke liye interest register karo. Hum aapka number yahan public nahi karte — alert service shuru hote hi opt-in link yahi milega.</p>
+<a href="https://wa.me/?text=Job%20Copilot%20(ApplySarthi%20working%20title)%20try%20karo%3A%20" target="_blank" rel="noopener" style="display:inline-block;background:#25D366;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700">WhatsApp par share karo</a>
+<button onclick="localStorage.setItem('wa_alert_interest','1');this.textContent='✅ Alert interest saved — opt-in link jald aayega'" style="margin-left:8px;padding:12px 18px;border-radius:10px">WhatsApp alerts chahiye</button>
+</section>
+<a href="https://wa.me/?text=Job%20Copilot%20try%20karo" target="_blank" rel="noopener" aria-label="Share on WhatsApp" style="position:fixed;right:16px;bottom:16px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:99">💬</a>
+</main><footer>SAEN Technologies prototype v3 · Built for job seekers, by a consultant with 17+ years in the field</footer>
+<script>
+const $=id=>document.getElementById(id);
+let demoTimer=null;
+function playDemo(){clearInterval(demoTimer);let n=1;demoStep(n);$('playDemo').textContent='⏳ Playing… tap again to restart';
+ demoTimer=setInterval(()=>{n++;if(n>5){clearInterval(demoTimer);demoTimer=null;$('playDemo').textContent='↻ Replay full demo';return;}demoStep(n);},2600);}
+function demoStep(n){let o=$('demoOut');
+ document.querySelectorAll('[data-demo]').forEach(b=>b.classList.toggle('on',+b.dataset.demo===n));
+ $('demoBar').style.width=(n*20)+'%';
+ if(n===1)o.innerHTML=`<b>🔍 Job found for you</b>\n\n<b>CCaaS x AI Manager — Deloitte</b> · Remote · $144,000–$241,000\nMatch score<div class="bar"><i style="width:92%"></i></div>92% — Amazon Connect ✓ Lex ✓ Conversational AI ✓ QA leadership ✓`;
+ if(n===2)o.innerHTML=`<b>🛂 Fit check — before you waste an hour applying</b>\n\n<span class="tag good">🟢 Sponsorship/transfer: YES (85%)</span> <span class="tag good">👻 Ghost score: 10% (real job)</span>\n⚖️ Wage safety: Level II–III ✅\n\nVerdict: <b>Apply. This one is worth your time.</b>`;
+ if(n===3)o.innerHTML=`<b>✂️ Your CV, tailored in seconds</b>\n\nSummary rewritten for this JD. Amazon Connect, Lex & GenAI moved to the top. ATS keywords added: contact flows, agentic voice, CCaaS.\n\n⚠️ Missing keyword: "Bedrock" — added only if you confirm it's true. We never invent experience.`;
+ if(n===4)o.innerHTML=`<b>📧 Recruiter email ready to send</b>\n\nSubject: Application — CCaaS x AI Manager | 17+ yrs Amazon Connect / Conversational AI\n\nHello, I am applying for the CCaaS x AI Manager role. My background in Amazon Connect, Lex and conversational AI delivery matches your requirements. Based in Miami, open to remote. Tailored CV attached — happy to discuss.`;
+ if(n===5)o.innerHTML=`<b>📋 Tracked automatically</b>\n\nDeloitte — CCaaS x AI Manager · Applied today · Status: <b>Applied</b>\n\nWe remind you to follow up in 5 days. Pipeline: Applied → Interview → Offer 🎉`;}
+function saveProfile(){localStorage.setItem('p3',JSON.stringify({r:$('roles').value,s:$('skills').value,a:$('auth').value,cv:$('cv').value}));$('saved').textContent='✅ Saved';}
+(function(){try{let p=JSON.parse(localStorage.getItem('p3'));if(p){$('roles').value=p.r;$('skills').value=p.s;$('auth').value=p.a;$('cv').value=p.cv;}}catch(e){}})();
+function sponsor(t){t=t.toLowerCase();
+ if(/h-?1b transfer|sponsorship (is )?available|will sponsor|visa sponsorship/.test(t)&&!/no (visa )?sponsorship|not able/.test(t))return['🟢 Sponsorship/transfer: YES','good',85];
+ if(/no (visa )?sponsorship|not able to (provide|offer).*sponsorship|without.*sponsorship|(us )?citizens? (only|required)|must be a (us )?citizen|green card (holders )?only|permanent residents? only/.test(t))return['🔴 Sponsorship: NO — citizens/GC only','bad',5];
+ return['🟡 Sponsorship: unknown — ask','warn',40];}
+function ghost(j){let g=0;if(!j.salary)g+=30;if(j.desc.length<300)g+=30;if(/urgent|immediate|rockstar|ninja/i.test(j.title+j.desc))g+=20;if(!j.company)g+=20;return g;}
+function score(j){let sk=$('skills').value.toLowerCase().split(',').map(x=>x.trim()).filter(Boolean);
+ let ro=$('roles').value.toLowerCase().split(',').map(x=>x.trim()).filter(Boolean);
+ let t=(j.title+' '+j.desc).toLowerCase(),s=0,h=[];
+ sk.forEach(k=>{if(t.includes(k)){s+=12;h.push(k)}});ro.forEach(r=>{if(j.title.toLowerCase().includes(r))s+=25});
+ return{score:Math.min(100,s),hits:h};}
+async function searchJobs(){$('status').textContent='Loading live jobs...';let all=[];
+ try{let d=await(await fetch('https://remotive.com/api/remote-jobs?limit=100')).json();
+ (d.jobs||[]).forEach(j=>all.push({title:j.title,company:j.company_name,url:j.url,salary:j.salary||'',desc:(j.description||'').replace(/<[^>]+>/g,' '),loc:j.candidate_required_location||'Remote',src:'Remotive'}));}catch(e){}
+ try{let d=await(await fetch('https://jobicy.com/api/v2/remote-jobs?count=50&geo=usa')).json();
+ (d.jobs||[]).forEach(j=>all.push({title:j.jobTitle,company:j.companyName,url:j.url,salary:j.annualSalaryMin?('$'+j.annualSalaryMin+'-$'+j.annualSalaryMax):'',desc:j.jobExcerpt||'',loc:j.jobGeo||'Remote',src:'Jobicy'}));}catch(e){}
+ let out=all.map(j=>({...j,...score(j)})).filter(j=>j.score>=20).sort((a,b)=>b.score-a.score).slice(0,30);
+ $('status').textContent=out.length+' matched jobs (out of '+all.length+' live listings)';
+ $('jobs').innerHTML=out.map(j=>{let[tag,cls,prob]=sponsor(j.desc+' '+j.title);let g=ghost(j);
+ return `<div class="job"><span class="score">${j.score}% match</span><b>${j.title}</b><br>${j.company} · ${j.loc} · ${j.salary||'salary not listed'} · ${j.src}<br>
+ <span class="tag ${cls}">${tag} (${prob}%)</span><span class="tag ${g>=50?'bad':g>=30?'warn':'good'}">👻 Ghost ${g}%</span>
+ ${j.hits.map(h=>`<span class="tag">${h}</span>`).join('')}<br>
+ <a href="${j.url}" target="_blank">Open & Apply ↗</a>
+ <button class="alt" onclick="track('${j.title.replace(/'/g,'')}','${j.company.replace(/'/g,'')}','${j.url}')">+ Track</button></div>`}).join('')||'<p>No matches — widen your roles/skills.</p>';}
+function track(t,c,u){let tr=JSON.parse(localStorage.getItem('tr3')||'[]');tr.push({t,c,u,d:new Date().toISOString().slice(0,10),s:'To Apply'});localStorage.setItem('tr3',JSON.stringify(tr));renderTracker();alert('Added to tracker');}
+function renderTracker(){let tr=JSON.parse(localStorage.getItem('tr3')||'[]');
+ $('tracker').innerHTML=tr.length?tr.map((x,i)=>`<div class="job"><b>${x.t}</b> — ${x.c} · ${x.d} · <a href="${x.u}" target="_blank">link</a>
+ <select onchange="setS(${i},this.value)">${['To Apply','Applied','Interview','Offer','Rejected'].map(s=>`<option ${s===x.s?'selected':''}>${s}</option>`).join('')}</select></div>`).join(''):'No applications tracked yet. Find a job above and tap + Track.';}
+function setS(i,v){let tr=JSON.parse(localStorage.getItem('tr3'));tr[i].s=v;localStorage.setItem('tr3',JSON.stringify(tr));}
+function wageCheck(){let sal=+$('wsal').value,med=+$('wmed').value,r=sal/med,lvl,msg;
+ if(r<0.85){lvl='Below Level I ⚠️';msg='Under the 2027 rule, Level I = 34th percentile. This salary is risky for a petition — negotiate or target a higher level.';}
+ else if(r<1){lvl='Level I–II';msg='A petition may work, but a higher wage raises your level and lottery entries (Level IV = 4).';}
+ else if(r<1.25){lvl='Level II–III ✅';msg='Good position. Above median, petition comparatively safe.';}
+ else{lvl='Level III–IV 🏆';msg='Safest zone. Maximum benefit in wage-weighted selection.';}
+ $('wout').textContent=`Offer: $${sal.toLocaleString()} · Market median: $${med.toLocaleString()} · Ratio: ${r.toFixed(2)}x\nEstimated level: ${lvl}\n${msg}\n\nNote: estimate only — actual prevailing wage depends on DOL data for occupation and city.`;}
+function tailor(){let jd=$('jd').value.toLowerCase(),cv=$('cv').value;
+ let sk=$('skills').value.split(',').map(x=>x.trim()).filter(Boolean);
+ let present=sk.filter(s=>jd.includes(s.toLowerCase()));
+ let words=[...new Set(jd.match(/[a-z][a-z+#.]{3,}/g)||[])];
+ let gaps=words.filter(w=>w.length>4&&!cv.toLowerCase().includes(w)).slice(0,20);
+ $('tout').textContent=`TAILORED SUMMARY — ${$('jt').value}\nSenior consultant, 17+ years in ${present.slice(0,5).join(', ')||'contact center & QA leadership'}. Proven record in conversational channels, IVR, and cloud contact center delivery.\n\n✅ Your skills this JD asks for (put first): ${present.join(', ')||'—'}\n⚠️ JD keywords missing from CV (add only if true): ${gaps.join(', ')}\n\n📧 RECRUITER EMAIL:\nSubject: Application — ${$('jt').value} | 17+ yrs Amazon Connect / Conversational AI / QA Leadership\n\nHello, I am applying for the ${$('jt').value} role. My background in ${present.slice(0,4).join(', ')} matches your requirements. Based in Miami, open to remote. Work authorization: ${$('auth').value}. Tailored CV attached — happy to discuss.`;}
+renderTracker();
+</script></body></html>

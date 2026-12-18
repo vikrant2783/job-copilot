@@ -1,121 +1,125 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Applyzly — Upload CV. See relevant jobs. Apply.</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✅</text></svg>">
 <meta name="description" content="Upload your CV, see only relevant jobs matched to your role, skills, location and remote preference, and get a ready application pack for each job.">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,sans-serif;margin:0;background:#060a13;color:#eaf0f8;line-height:1.55}
-nav{position:sticky;top:0;z-index:9;background:#060a13e6;backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid #ffffff14}
-.logo{font-weight:900;font-size:21px}.logo span{color:#22c55e}
-nav a{color:#c7d2e0;text-decoration:none;margin-left:16px;font-size:14px;font-weight:600}
-.hero{padding:44px 20px 8px;text-align:center;background:radial-gradient(900px 420px at 15% 0%,#22c55e2e,transparent),radial-gradient(800px 380px at 90% 0%,#38bdf82e,transparent)}
-.hero h1{font-size:clamp(30px,5.5vw,52px);line-height:1.1;margin:8px 0}
-.grad{background:linear-gradient(90deg,#22c55e,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:#a9b8ca;max-width:640px;margin:8px auto 0;font-size:17px}
-main{max-width:920px;margin:auto;padding:18px 16px 40px}
-.step{background:#0d1526;border:1px solid #ffffff18;border-radius:22px;padding:26px;margin:22px 0}
-.stepHead{display:flex;gap:14px;align-items:center;margin-bottom:6px}
-.n{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#38bdf8);color:#04150a;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
-.step h2{margin:0;font-size:clamp(22px,3.5vw,30px)}
-.sub{color:#a9b8ca;margin:4px 0 16px 56px}
-.drop{border:2px dashed #22c55e88;border-radius:18px;padding:34px 18px;text-align:center;background:#22c55e0d;cursor:pointer}
-.drop:hover,.drop.over{background:#22c55e1c}
-.drop .big{font-size:44px}.drop b{font-size:19px}
-.drop p{color:#93a5bb;margin:6px 0 0;font-size:14px}
-label{font-size:13px;color:#93a5bb;display:block;margin-top:14px;font-weight:600}
-input,textarea,select{width:100%;padding:12px;border-radius:11px;border:1px solid #263449;background:#0a1120;color:#eaf0f8;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 16px}
-button{background:#22c55e;color:#04150a;border:0;padding:14px 24px;border-radius:13px;font-weight:800;cursor:pointer;margin-top:16px;font-size:16px}
-button.alt{background:#1c2a42;color:#eaf0f8;font-size:14px;padding:12px 18px}
-button:disabled{opacity:.55;cursor:wait}
-.out{background:#0a1120;border:1px solid #263449;border-radius:14px;padding:16px;margin-top:16px;white-space:pre-wrap;word-break:break-word}
-.job{border:1px solid #263449;border-radius:16px;padding:17px;margin:12px 0;background:#0a1120}
-.score{float:right;background:#14532d;color:#bbf7d0;padding:4px 13px;border-radius:20px;font-weight:800}
-.tag{display:inline-block;background:#1c2a42;padding:2px 10px;border-radius:12px;font-size:12px;margin:3px 3px 0 0}
-.good{background:#14532d}.bad{background:#7f1d1d}.warn{background:#713f12}
-a{color:#38bdf8}small{color:#7d8da3}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.chk{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:15px;color:#eaf0f8}
-.chk input{width:auto;transform:scale(1.25)}
-footer{text-align:center;color:#7d8da3;padding:26px 16px 40px;font-size:13px}
-@media(max-width:640px){.sub{margin-left:0}.step{padding:20px 16px}nav a{margin-left:10px;font-size:13px}button{width:100%}button.alt{width:auto;flex:1}.score{float:none;display:inline-block;margin-bottom:6px}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#fafafa;color:#1a1a1a;line-height:1.5;font-size:16px}
+header{max-width:760px;margin:auto;padding:20px 16px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:20px}.logo span{color:#16a34a}
+header nav a{color:#555;text-decoration:none;font-size:14px;margin-left:14px}
+main{max-width:760px;margin:auto;padding:8px 16px 48px}
+.hero{padding:28px 0 6px}
+.hero h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:0 0 8px}
+.hero h1 span{color:#16a34a}
+.hero p{color:#555;margin:0;max-width:560px}
+section{padding:28px 0 4px;border-top:1px solid #e5e5e5;margin-top:28px}
+section h2{font-size:20px;margin:0 0 4px}
+section h2 i{font-style:normal;color:#16a34a}
+.sub{color:#666;font-size:14px;margin:0 0 16px}
+.drop{border:1.5px dashed #86c79a;border-radius:12px;padding:28px 16px;text-align:center;background:#f2fbf5;cursor:pointer}
+.drop.over{background:#e2f5e9}
+.drop b{font-size:17px}.drop p{color:#777;font-size:13px;margin:4px 0 0}
+.linkrow{margin-top:10px;font-size:14px}
+.linkrow button{background:none;border:0;color:#16a34a;font-weight:600;cursor:pointer;padding:4px 10px 4px 0;font-size:14px}
+.out{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:14px 16px;margin-top:14px;white-space:pre-wrap;word-break:break-word;font-size:15px}
+label{font-size:13px;color:#666;display:block;margin-top:12px;font-weight:600}
+input,textarea,select{width:100%;padding:10px 12px;border-radius:9px;border:1px solid #d4d4d4;background:#fff;color:#1a1a1a;font-size:15px;font-family:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+details{margin-top:14px}summary{font-size:14px;color:#16a34a;font-weight:600;cursor:pointer}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:15px;color:#1a1a1a;font-weight:400}
+.chk input{width:auto;accent-color:#16a34a;transform:scale(1.2)}
+.btn{background:#16a34a;color:#fff;border:0;padding:13px 26px;border-radius:10px;font-weight:700;cursor:pointer;font-size:16px;margin-top:16px}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn2{background:#fff;color:#1a1a1a;border:1px solid #d4d4d4;padding:10px 16px;border-radius:10px;font-weight:600;cursor:pointer;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.job{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:14px 16px;margin:10px 0}
+.job b{font-size:16px}
+.meta{color:#666;font-size:14px}
+.match{color:#16a34a;font-weight:800}
+.tag{display:inline-block;background:#f0f0f0;color:#444;padding:1px 9px;border-radius:11px;font-size:12px;margin:6px 4px 0 0}
+.tag.good{background:#dcfce7;color:#166534}.tag.bad{background:#fee2e2;color:#991b1b}.tag.warn{background:#fef9c3;color:#854d0e}
+.job .row{margin-top:10px;align-items:center}
+a{color:#16a34a}
+small{color:#888}
+footer{max-width:760px;margin:auto;padding:0 16px 40px;color:#888;font-size:13px;text-align:center}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.btn{width:100%}header nav{display:none}}
 </style></head><body>
-<nav><div class="logo">Apply<span>zly</span></div>
-<div><a href="#step1">1 · CV</a><a href="#step2">2 · Jobs</a><a href="#step3">3 · Apply</a></div></nav>
-
-<div class="hero">
-<h1>Upload CV. See relevant jobs.<br><span class="grad">Apply in minutes.</span></h1>
-<p>Only jobs that match your role, skills, location and remote preference. No irrelevant listings. You approve every application.</p>
-</div>
+<header><div class="logo">Apply<span>zly</span></div>
+<nav><a href="#step1">1 · CV</a><a href="#step2">2 · Jobs</a><a href="#step3">3 · Apply</a></nav></header>
 
 <main>
-<!-- STEP 1 -->
-<section class="step" id="step1">
-<div class="stepHead"><div class="n">1</div><h2>Upload your CV</h2></div>
-<p class="sub">We read it in your browser only — your file is never uploaded anywhere.</p>
-<div class="drop" id="drop" onclick="document.getElementById('cvFile').click()">
-<div class="big">📄</div><b>Tap to upload CV</b>
+<div class="hero">
+<h1>Upload CV. See relevant jobs.<br><span>Apply in minutes.</span></h1>
+<p>Only jobs that match your role, skills and location. You approve every application.</p>
+</div>
+
+<section id="step1">
+<h2><i>1.</i> Upload your CV</h2>
+<p class="sub">Read in your browser only — your file is never uploaded anywhere.</p>
+<div class="drop" id="drop">
+<b>Tap to upload CV</b>
 <p>PDF, DOCX or TXT · or drag &amp; drop here</p>
 </div>
 <input type="file" id="cvFile" accept=".pdf,.docx,.txt" style="display:none">
-<div class="row">
-<button class="alt" onclick="sampleCV()">Try a sample CV</button>
-<button class="alt" onclick="document.getElementById('pasteBox').style.display='block'">Paste CV text instead</button>
+<div class="linkrow">
+<button onclick="sampleCV()">Try a sample CV</button>
+<button onclick="togglePaste()">Paste CV text instead</button>
 </div>
 <div id="pasteBox" style="display:none">
 <label>Paste your CV text</label><textarea id="cvPaste" rows="6" placeholder="Paste CV text here..."></textarea>
-<button onclick="usePasted()">Use this CV</button>
+<button class="btn" onclick="usePasted()">Use this CV</button>
 </div>
-<div class="out" id="profileOut">Your profile will appear here after upload. You can also just check the fields below and go to Step 2.</div>
+<div class="out" id="profileOut" style="display:none"></div>
 
 <div class="grid">
 <div><label>Target roles</label><input id="roles" value="QA Lead, QA Manager, Amazon Connect Consultant, Product Owner, Business Analyst"></div>
-<div><label>Skills</label><input id="skills" value="Amazon Connect, Lex, IVR, conversational AI, contact center, customer experience, QA leadership, quality assurance, test automation, Playwright, Jira, UAT, SIT, API testing, agile, scrum, stakeholder, product owner, business analyst, AWS, Genesys, Five9, CCaaS, chatbot, voice, Zephyr"></div>
 <div><label>Your city</label><input id="city" value="Miami, FL"></div>
 <div><label>Work authorization</label><select id="auth"><option>US Citizen</option><option>Green Card Holder</option><option selected>H-1B (transfer needed)</option><option>OPT / STEM OPT</option><option>TN Visa</option><option>L-1 Visa</option><option>EAD</option><option>Other Visa</option></select></div>
+<div>
+<label class="chk"><input type="checkbox" id="remote" checked> Remote jobs (US)</label>
+<label class="chk"><input type="checkbox" id="local" checked> Jobs near my city</label>
 </div>
-<label class="chk"><input type="checkbox" id="remote" checked> 🌐 Remote jobs anywhere in the US</label>
-<label class="chk"><input type="checkbox" id="local" checked> 📍 Jobs near my city</label>
+</div>
+<details><summary>Skills used for matching (auto-filled from your CV)</summary>
+<label>Skills</label><textarea id="skills" rows="3">Amazon Connect, Lex, IVR, conversational AI, contact center, customer experience, QA leadership, quality assurance, test automation, Playwright, Jira, UAT, SIT, API testing, agile, scrum, stakeholder, product owner, business analyst, AWS, Genesys, Five9, CCaaS, chatbot, voice, Zephyr</textarea>
+</details>
 </section>
 
-<!-- STEP 2 -->
-<section class="step" id="step2">
-<div class="stepHead"><div class="n">2</div><h2>See relevant jobs</h2></div>
-<p class="sub">We check company career pages and job boards, then keep only jobs whose title fits your roles — or whose description strongly matches your skills — in your location or remote in the US.</p>
-<button id="findBtn" onclick="findJobs()">🔍 Find my jobs</button>
+<section id="step2">
+<h2><i>2.</i> See relevant jobs</h2>
+<p class="sub">We check company career pages and job boards, and keep only jobs that fit your roles, skills and location.</p>
+<button class="btn" id="findBtn" onclick="findJobs()">Find my jobs</button>
 <div class="out" id="jobStatus" style="display:none"></div>
 <div id="jobs"></div>
-<p id="moreLinks" style="display:none"><small>Want even more? Exact searches for your first role:</small><br><span id="searchLinks"></span></p>
+<p id="moreLinks" style="display:none"><small>Want more? Exact searches for your first role:</small><br><span id="searchLinks"></span></p>
 </section>
 
-<!-- STEP 3 -->
-<section class="step" id="step3">
-<div class="stepHead"><div class="n">3</div><h2>Apply pack</h2></div>
-<p class="sub">Pick a job above and tap <b>Prepare</b>. Your tailored CV, form answers and recruiter email are made ready here. Final Submit is always your click — no bots, no account-ban risk.</p>
-<div class="out" id="packOut">No job selected yet. Go to Step 2 and tap “Prepare” on a job you like.</div>
+<section id="step3">
+<h2><i>3.</i> Apply pack</h2>
+<p class="sub">Tap <b>Prepare</b> on a job above. Tailored CV, form answers and recruiter email are made ready here. Final Submit is always your click.</p>
+<div class="out" id="packOut">No job selected yet — go to Step 2 and tap “Prepare” on a job you like.</div>
 <label class="chk"><input type="checkbox" id="approve"> I approve — my CV contains only true experience, nothing invented.</label>
 <div class="row">
-<button onclick="downloadTailored()">⬇️ Tailored CV</button>
-<button class="alt" onclick="copyPack()">📋 Copy form answers</button>
-<button class="alt" onclick="emailDraft()">📧 Recruiter email</button>
-<button class="alt" onclick="openApply()">🚀 Open apply page</button>
-<button class="alt" onclick="trackCurrent()">+ Track</button>
+<button class="btn" style="margin-top:0" onclick="downloadTailored()">Download tailored CV</button>
+<button class="btn2" onclick="copyPack()">Copy form answers</button>
+<button class="btn2" onclick="emailDraft()">Recruiter email</button>
+<button class="btn2" onclick="openApply()">Open apply page</button>
+<button class="btn2" onclick="trackCurrent()">+ Track</button>
 </div>
-<div id="tracker" style="margin-top:14px"></div>
+<div id="tracker" style="margin-top:16px"></div>
 </section>
-
-<p style="text-align:center"><a href="https://wa.me/?text=Applyzly%20%E2%80%94%20upload%20your%20CV%2C%20see%20only%20relevant%20jobs%2C%20apply%20with%20a%20ready%20pack%3A%20https%3A//vikrant2783.github.io/job-copilot/" target="_blank" rel="noopener">💬 Share on WhatsApp</a></p>
 </main>
-<footer>Applyzly · Jobs from company career pages (Greenhouse/Ashby) and public job boards (Jobicy, Remotive, Remote OK, We Work Remotely).<br>
-Work-authorization tags are signals from the posting text, not legal advice. You approve and submit every application yourself.</footer>
+<footer>Applyzly · Jobs from company career pages (Greenhouse/Ashby) and public job boards.<br>
+Work-authorization tags are signals from the posting text, not legal advice. You approve and submit every application yourself.<br><br>
+<a href="https://wa.me/?text=Applyzly%20%E2%80%94%20upload%20your%20CV%2C%20see%20only%20relevant%20jobs%2C%20apply%20with%20a%20ready%20pack%3A%20https%3A//vikrant2783.github.io/job-copilot/" target="_blank" rel="noopener">Share on WhatsApp</a></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const strip=h=>String(h||'').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ');
-let PROFILE=null,CURRENT=null,JOBS=[];
+let PROFILE=null,CURRENT=null,JOBS=[],SEARCHING=false;
 
 /* ---------- Step 1: CV ---------- */
 const SKILLDB=['amazon connect','lex','genesys','five9','ivr','conversational ai','contact center','qa leadership','quality assurance','test automation','selenium','playwright','cypress','jira','agile','scrum','product owner','business analyst','aws','azure','python','java','javascript','sql','api testing','uat','sit','zephyr','xray','salesforce','servicenow','chatbot','voice','ccaas','program management','stakeholder','data analysis','power bi','tableau','kubernetes','docker','ci/cd','jenkins','git'];
@@ -123,7 +127,8 @@ function extractProfile(text){
  const email=(text.match(/[\w.+-]+@[\w-]+\.[\w.]+/)||[''])[0];
  const phone=(text.match(/(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}/)||[''])[0];
  const lines=text.split(/\n+/).map(s=>s.trim()).filter(Boolean);
- const name=lines.find(l=>/^[A-Z][a-z]+ [A-Z][a-z]+/.test(l)&&l.length<40)||'Your Name';
+ const nameLine=lines.find(l=>/^[A-Za-z][a-zA-Z.'-]+( [A-Za-z][a-zA-Z.'-]+){1,3}$/.test(l)&&l.length<40&&!/@|resume|cv|curriculum/i.test(l));
+ const name=nameLine?nameLine.replace(/\b\w/g,c=>c.toUpperCase()):'Your Name';
  const low=text.toLowerCase();
  const skills=SKILLDB.filter(s=>new RegExp('\\b'+s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(low));
  const years=(text.match(/(\d{1,2})\+?\s*(years|yrs)/i)||[])[1]||'';
@@ -132,29 +137,40 @@ function extractProfile(text){
  else if(/u\.?s\.? citizen/i.test(text))auth='US Citizen';else if(/\bopt\b|stem opt/i.test(text))auth='OPT / STEM OPT';else if(/\bead\b/i.test(text))auth='EAD';
  return{name,email,phone,skills,years,auth,text};}
 function showProfile(p){PROFILE=p;
- $('profileOut').innerHTML=`<b>✅ Profile read from your CV</b>\n👤 ${esc(p.name)}${p.years?' · '+p.years+'+ years':''}\n📧 ${esc(p.email||'email not found')} · 📱 ${esc(p.phone||'phone not found')}\n🛠️ Skills found (${p.skills.length}): ${esc(p.skills.join(', ')||'—')}\n<small>Check roles, skills, city and remote below, then go to Step 2.</small>`;
- if(p.skills.length)$('skills').value=p.skills.join(', ');
- if(p.auth)$('auth').value=p.auth;
- document.getElementById('step2').scrollIntoView({behavior:'smooth'});}
+ const out=$('profileOut');out.style.display='block';
+ out.innerHTML=`<b>Profile read from your CV</b>\n${esc(p.name)}${p.years?' · '+p.years+'+ years':''}\n${esc(p.email||'email not found')} · ${esc(p.phone||'phone not found')}\nSkills found (${p.skills.length}): ${esc(p.skills.join(', ')||'—')}\n<small>Check roles and city below, then tap “Find my jobs” in Step 2.</small>`;
+ if(p.skills.length){const cur=$('skills').value.split(',').map(x=>x.trim()).filter(Boolean);
+  const merged=[...cur];p.skills.forEach(x=>{if(!merged.some(y=>y.toLowerCase()===x))merged.push(x);});
+  $('skills').value=merged.join(', ');}
+ if(p.auth)$('auth').value=p.auth;}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load the file reader. Check your connection, or paste CV text instead.'));document.head.appendChild(s);});}
 async function readFile(f){
- if(/\.pdf$/i.test(f.name)){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ if(/\.pdf$/i.test(f.name)){
+  if(!window.pdfjsLib)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let t='';
   for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();t+=tc.items.map(x=>x.str).join(' ')+'\n';}
   return t;}
- if(/\.docx$/i.test(f.name)){const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});return r.value;}
- return await f.text();}
-async function handleFile(f){if(!f)return;$('profileOut').textContent='Reading your CV…';
+ if(/\.docx$/i.test(f.name)){
+  if(!window.mammoth)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js');
+  const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});return r.value;}
+ if(/\.txt$/i.test(f.name))return await f.text();
+ throw new Error('Please upload a PDF, DOCX or TXT file — or paste CV text instead.');}
+async function handleFile(f){if(!f)return;
+ const out=$('profileOut');out.style.display='block';out.textContent='Reading your CV…';
  try{const t=await readFile(f);
   if(t.trim().length<50)throw new Error('No text found — this may be a scanned photo PDF. Use “Paste CV text instead”.');
   showProfile(extractProfile(t));}
- catch(e){$('profileOut').textContent='⚠️ '+e.message;}}
-$('cvFile').addEventListener('change',e=>handleFile(e.target.files[0]));
+ catch(e){out.textContent='⚠️ '+e.message;}}
+$('drop').addEventListener('click',()=>$('cvFile').click());
+$('cvFile').addEventListener('change',e=>{handleFile(e.target.files[0]);e.target.value='';});
 const drop=$('drop');
 ['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
 drop.addEventListener('drop',e=>handleFile(e.dataTransfer.files[0]));
+function togglePaste(){const b=$('pasteBox');b.style.display=b.style.display==='none'?'block':'none';}
 function usePasted(){const t=$('cvPaste').value;if(t.trim().length<50){alert('Paste a little more CV text first.');return;}showProfile(extractProfile(t));}
-function sampleCV(){showProfile(extractProfile(`Vikrant Pratap Singh\nvikr2783@gmail.com · (305) 555-0142 · Miami, FL\nH-1B (transfer needed)\nSenior QA Manager / Amazon Connect Consultant — 17+ years\nSkills: Amazon Connect, Lex, IVR, conversational AI, contact center, QA leadership, test automation, Playwright, Jira, Zephyr, UAT, SIT, API testing, product owner, AWS, Genesys, Five9, CCaaS, chatbot, voice.\nLed conversational channel delivery, QA strategy and UAT for large contact centers.`));}
+function sampleCV(){showProfile(extractProfile(`Alex Sample\nsample@example.com · (305) 555-0142 · Miami, FL\nSenior QA Manager / Amazon Connect Consultant — 17+ years\nSkills: Amazon Connect, Lex, IVR, conversational AI, contact center, QA leadership, test automation, Playwright, Jira, Zephyr, UAT, SIT, API testing, product owner, AWS, Genesys, Five9, CCaaS, chatbot, voice.\nLed conversational channel delivery, QA strategy and UAT for large contact centers.`));}
 
 /* ---------- Step 2: relevant jobs ---------- */
 const GH_BOARDS=['twilio','dialpad','intercom','five9','nice','qualtrics','datadog','airtable','okta','affirm','instacart','lyft','airbnb','stripe','coinbase','robinhood','brex','gusto','gitlab','elastic','mongodb','samsara','flexport','vercel','figma','asana','dropbox','cloudflare','pinterest','reddit','block','mercury','chime','sofi','calendly','typeform'];
@@ -176,7 +192,6 @@ function rolePatterns(roles){
  if(/product manager/.test(r))A.push(/product manager/);
  if(/program|project/.test(r))A.push(/program manager/,/project manager/);
  if(/solutions|architect/.test(r))A.push(/solutions? (architect|consultant|engineer)/);
- // exact role phrases always count
  roles.forEach(x=>{if(x.length>3)A.push(new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));});
  return A;}
 const TIER_B=/(product manager|program manager|project manager|solutions? (architect|consultant|engineer)|implementation (manager|consultant|lead)|professional services|delivery manager|engagement manager|technical account manager|operations manager|business operations|customer success manager)/;
@@ -186,7 +201,7 @@ function locationOk(loc,p){
  const l=(loc||'').toLowerCase();
  const cityWord=p.city.split(',')[0].trim().toLowerCase();
  const stateWord=(p.city.split(',')[1]||'').trim().toLowerCase();
- const isLocal=(cityWord&&l.includes(cityWord))||(stateWord&&new RegExp('\\b'+stateWord+'\\b').test(l))||/florida/.test(l)&&stateWord==='fl';
+ const isLocal=(cityWord&&l.includes(cityWord))||(stateWord&&new RegExp('\\b'+stateWord+'\\b').test(l))||(/florida/.test(l)&&stateWord==='fl');
  const us=/\b(united states|usa|u\.s\.|us)\b/.test(l)||isLocal;
  const remote=/remote|anywhere|worldwide/.test(l);
  if(BAD_COUNTRY.test(l)&&!us)return{ok:false};
@@ -196,9 +211,9 @@ function locationOk(loc,p){
  return{ok:false};}
 function sponsorSignal(text){
  const t=text.toLowerCase();
- if(/no (visa )?sponsorship|not able to (provide|offer)[^.]{0,30}sponsorship|without[^.]{0,30}sponsorship|(us )?citizens? (only|required)|must be a (us )?citizen|green card (holders )?only|permanent residents? only/.test(t))return['🔴 No sponsorship','bad'];
- if(/h-?1b transfer|sponsorship (is )?available|will sponsor|visa sponsorship/.test(t))return['🟢 Sponsorship mentioned','good'];
- return['🟡 Sponsorship unknown','warn'];}
+ if(/no (visa )?sponsorship|not able to (provide|offer)[^.]{0,30}sponsorship|without[^.]{0,30}sponsorship|(us )?citizens? (only|required)|must be a (us )?citizen|green card (holders )?only|permanent residents? only/.test(t))return['No sponsorship','bad'];
+ if(/h-?1b transfer|sponsorship (is )?available|will sponsor|visa sponsorship/.test(t))return['Sponsorship mentioned','good'];
+ return['Sponsorship: check posting','warn'];}
 function evaluate(j,p,A){
  const title=j.title.toLowerCase();
  if(BAD_TITLE.test(title)&&!/qa|quality|test/.test(title))return null;
@@ -210,21 +225,20 @@ function evaluate(j,p,A){
  const tierB=TIER_B.test(title);
  let score=null,why='';
  if(tierA){score=72+Math.min(18,hits.length*4);why='Title fits your role';}
- else if(tierB&&hits.length>=2&&(hits.some(s=>!['agile','scrum','stakeholder','jira','voice','sit'].includes(s))||hits.length>=3)){score=56+Math.min(22,hits.length*4);why='Strong skill match in description';}
- else if(tierB&&CCAAS.includes(j.company.toLowerCase())&&hits.length>=1){score=58+Math.min(12,hits.length*4);why='Contact-center company, adjacent role';}
+ else if(tierB&&hits.length>=2&&(hits.some(s=>!['agile','scrum','stakeholder','jira','voice','sit'].includes(s))||hits.length>=3)){score=56+Math.min(22,hits.length*4);why='Strong skill match';}
+ else if(tierB&&CCAAS.includes(j.company.toLowerCase())&&hits.some(s=>['contact center','ccaas','ivr','amazon connect','conversational ai','chatbot','genesys','five9','qa leadership','quality assurance','test automation','customer experience','uat'].includes(s))){score=58+Math.min(12,hits.length*4);why='Contact-center company';}
  else return null;
  if(loc.local)score+=6; if(loc.remote)score+=3;
- return{...j,hits,score:Math.min(98,score),why,locInfo:loc};}
+ return{...j,hits,score:Math.min(98,score),why};}
 async function getJSON(u){try{const r=await fetch(u);if(!r.ok)return null;return await r.json();}catch(e){return null;}}
-async function fetchAll(p){
- const jobs=[];let sources=0;
- const tasks=[];
+async function fetchAll(){
+ const jobs=[];let sources=0;const tasks=[];
  GH_BOARDS.forEach(s=>tasks.push(getJSON(`https://boards-api.greenhouse.io/v1/boards/${s}/jobs`).then(d=>{
   if(!d)return;sources++;
-  (d.jobs||[]).forEach(j=>jobs.push({title:j.title,company:s,loc:(j.location||{}).name||'',url:j.absolute_url,desc:'',src:'Company career page',gh:{board:s,id:j.id}}));})));
+  (d.jobs||[]).forEach(j=>jobs.push({title:j.title,company:s,loc:(j.location||{}).name||'',url:j.absolute_url,desc:'',src:'Career page',gh:{board:s,id:j.id}}));})));
  ASHBY_BOARDS.forEach(s=>tasks.push(getJSON(`https://api.ashbyhq.com/posting-api/job-board/${s}`).then(d=>{
   if(!d)return;sources++;
-  (d.jobs||[]).forEach(j=>jobs.push({title:j.title,company:s,loc:(j.location||'')+(j.isRemote?' · Remote':''),url:j.jobUrl,desc:(j.descriptionPlain||'').slice(0,6000),src:'Company career page'}));})));
+  (d.jobs||[]).forEach(j=>jobs.push({title:j.title,company:s,loc:(j.location||'')+(j.isRemote?' · Remote':''),url:j.jobUrl,desc:(j.descriptionPlain||'').slice(0,6000),src:'Career page'}));})));
  tasks.push(getJSON('https://jobicy.com/api/v2/remote-jobs?count=100&geo=usa').then(d=>{
   if(!d)return;sources++;
   (d.jobs||[]).forEach(j=>jobs.push({title:j.jobTitle,company:j.companyName,loc:j.jobGeo||'Remote, USA',url:j.url,desc:j.jobExcerpt||'',salary:j.annualSalaryMin?('$'+j.annualSalaryMin.toLocaleString()+'–$'+j.annualSalaryMax.toLocaleString()):'',src:'Jobicy'}));}));
@@ -244,18 +258,23 @@ async function fetchAll(p){
    jobs.push({title,company,loc:'Remote',url:it.querySelector('link')?.textContent||'',desc:strip(it.querySelector('description')?.textContent||''),src:'We Work Remotely'});});}).catch(()=>{}));
  await Promise.allSettled(tasks);
  return{jobs,sources};}
+function jobKey(j){return(j.title+'|'+j.company).toLowerCase().replace(/&amp;/g,'&').replace(/[^a-z0-9]+/g,' ').trim();}
+function dedupeSort(list){
+ const seen=new Set(),out=[];
+ list.sort((a,b)=>b.score-a.score).forEach(j=>{
+  const k=jobKey(j);if(seen.has(k))return;seen.add(k);j.uid=k;out.push(j);});
+ return out;}
 function renderJobs(list,p,note){
  JOBS=list;
- $('jobStatus').style.display='block';
- $('jobStatus').innerHTML=note;
- $('jobs').innerHTML=list.map((j,i)=>{
+ const st=$('jobStatus');st.style.display='block';st.innerHTML=note;
+ $('jobs').innerHTML=list.map(j=>{
   const[tag,cls]=sponsorSignal(j.title+' '+(j.desc||''));
-  return `<div class="job"><span class="score">${j.score}% match</span>
-  <b>${esc(j.title)}</b><br>${esc(j.company)} · ${esc(j.loc||'Remote')}${j.salary?' · '+esc(j.salary):''} · ${esc(j.src)}<br>
-  <span class="tag good">${esc(j.why)}</span><span class="tag ${cls}">${tag}</span>${j.hits.slice(0,5).map(h=>`<span class="tag">${esc(h)}</span>`).join('')}<br>
-  <button class="alt" onclick="prepare(${i})">🤖 Prepare apply pack</button>
-  <a href="${esc(j.url)}" target="_blank" rel="noopener">Open job ↗</a></div>`;}).join('')
-  ||'<div class="out">No relevant jobs found in the feeds right now. Try adding a role, or use the exact searches below — they open live results on Indeed, Dice and LinkedIn.</div>';
+  return `<div class="job"><b>${esc(j.title)}</b> <span class="match">${j.score}% match</span>
+  <div class="meta">${esc(j.company)} · ${esc(j.loc||'Remote')}${j.salary?' · '+esc(j.salary):''}</div>
+  <span class="tag good">${esc(j.why)}</span><span class="tag ${cls}">${tag}</span>${j.hits.slice(0,4).map(h=>`<span class="tag">${esc(h)}</span>`).join('')}
+  <div class="row"><button class="btn2" data-uid="${esc(j.uid)}" onclick="prepare(this.dataset.uid)">Prepare apply pack</button>
+  <a href="${esc(j.url)}" target="_blank" rel="noopener">Open job ↗</a></div></div>`;}).join('')
+  ||'<div class="out">No relevant jobs found right now. Try adding a role above, or use the exact searches below.</div>';
  const role=p.roles[0]||'QA Lead',q=encodeURIComponent(role),l=encodeURIComponent(p.remote?'Remote':p.city),lc=encodeURIComponent(p.city);
  $('searchLinks').innerHTML=[
   ['Indeed',`https://www.indeed.com/jobs?q=${q}&l=${l}`],
@@ -264,57 +283,53 @@ function renderJobs(list,p,note){
   ['Company career pages',`https://www.google.com/search?q=${encodeURIComponent('(site:boards.greenhouse.io OR site:jobs.lever.co OR site:myworkdayjobs.com) '+role)}`]
  ].map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" style="margin-right:14px">${n} ↗</a>`).join('');
  $('moreLinks').style.display='block';}
-function dedupeSort(list){
- const seen=new Set(),out=[];
- list.sort((a,b)=>b.score-a.score).forEach(j=>{
-  const k=(j.title+'|'+j.company).toLowerCase().replace(/&amp;/g,'&').replace(/[^a-z0-9]+/g,' ');
-  if(seen.has(k))return;seen.add(k);out.push(j);});
- return out;}
 async function findJobs(){
- const p=prefs(),A=rolePatterns(p.roles),btn=$('findBtn');
- btn.disabled=true;btn.textContent='Searching…';
- $('jobStatus').style.display='block';$('jobStatus').textContent='Checking company career pages and job boards…';
- $('jobs').innerHTML='';
+ if(SEARCHING)return;
+ const p=prefs();
+ if(!p.roles.length){alert('Add at least one target role in Step 1.');return;}
+ if(!p.remote&&!p.local){alert('Tick Remote jobs, Jobs near my city, or both.');return;}
+ const A=rolePatterns(p.roles),btn=$('findBtn');
+ SEARCHING=true;btn.disabled=true;btn.textContent='Searching…';
+ const st=$('jobStatus');st.style.display='block';st.textContent='Checking company career pages and job boards…';
+ $('jobs').innerHTML='';$('moreLinks').style.display='none';
  try{
-  const{jobs,sources}=await fetchAll(p);
+  const{jobs,sources}=await fetchAll();
   let matched=dedupeSort(jobs.map(j=>evaluate(j,p,A)).filter(Boolean));
-  renderJobs(matched,p,`✅ <b>${matched.length} relevant jobs</b> so far · checked ${jobs.length.toLocaleString()} listings from ${sources} sources · now reading descriptions of adjacent roles to verify skill match…`);
-  // Enrich: Greenhouse jobs have no description in list view.
-  // Read descriptions for adjacent-role (Tier B) candidates and keep only strong skill matches.
+  renderJobs(matched,p,`<b>${matched.length} relevant jobs</b> so far · checked ${jobs.length.toLocaleString()} listings from ${sources} sources · verifying more…`);
   const cand=jobs.filter(j=>j.gh&&!BAD_TITLE.test(j.title.toLowerCase())&&TIER_B.test(j.title.toLowerCase())&&locationOk(j.loc,p).ok)
-   .sort((a,b)=>(CCAAS.includes(b.company)?1:0)-(CCAAS.includes(a.company)?1:0)).slice(0,96);
+   .sort((a,b)=>(CCAAS.includes(b.company)?1:0)-(CCAAS.includes(a.company)?1:0)).slice(0,40);
   const extra=[];
-  for(let i=0;i<cand.length;i+=12){
-   await Promise.allSettled(cand.slice(i,i+12).map(async j=>{
+  for(let i=0;i<cand.length;i+=20){
+   await Promise.allSettled(cand.slice(i,i+20).map(async j=>{
     const d=await getJSON(`https://boards-api.greenhouse.io/v1/boards/${j.gh.board}/jobs/${j.gh.id}`);
     if(!d)return;j.desc=strip(d.content||'').slice(0,8000);
     const ev=evaluate(j,p,A);if(ev)extra.push(ev);}));
    matched=dedupeSort([...matched,...extra]);
-   renderJobs(matched,p,`✅ <b>${matched.length} relevant jobs</b> · checked ${jobs.length.toLocaleString()} listings from ${sources} sources · verifying more descriptions (${Math.min(i+12,cand.length)}/${cand.length})…`);
+   renderJobs(matched,p,`<b>${matched.length} relevant jobs</b> · checked ${jobs.length.toLocaleString()} listings from ${sources} sources · verifying more (${Math.min(i+20,cand.length)}/${cand.length})…`);
   }
-  renderJobs(matched,p,`✅ <b>${matched.length} relevant jobs</b> for ${esc(p.roles.slice(0,3).join(', '))} · ${p.remote?'Remote US':''}${p.remote&&p.local?' + ':''}${p.local?esc(p.city):''} · checked ${jobs.length.toLocaleString()} listings from ${sources} sources. Irrelevant titles, wrong locations and non-US remote roles were filtered out.`);
+  renderJobs(matched,p,`<b>${matched.length} relevant jobs</b> for ${esc(p.roles.slice(0,3).join(', '))} · ${p.remote?'Remote US':''}${p.remote&&p.local?' + ':''}${p.local?esc(p.city):''} · checked ${jobs.length.toLocaleString()} listings from ${sources} sources.`);
  }catch(e){
-  $('jobStatus').textContent='⚠️ Job feeds could not be loaded. Check your connection and try again, or use the exact searches below.';
-  renderJobs([],p,$('jobStatus').innerHTML);
+  renderJobs([],p,'⚠️ Job feeds could not be loaded. Check your connection and try again, or use the exact searches below.');
  }
- btn.disabled=false;btn.textContent='🔍 Find my jobs again';}
+ SEARCHING=false;btn.disabled=false;btn.textContent='Find my jobs again';}
 
 /* ---------- Step 3: apply pack ---------- */
-async function prepare(i){
- const j=JOBS[i];if(!j)return;
+async function prepare(uid){
+ const j=JOBS.find(x=>x.uid===uid);if(!j)return;
  if(j.gh&&!j.desc){
   $('packOut').textContent='Reading the full job description…';
   const d=await getJSON(`https://boards-api.greenhouse.io/v1/boards/${j.gh.board}/jobs/${j.gh.id}`);
   if(d)j.desc=strip(d.content||'').slice(0,8000);}
  CURRENT=j;$('approve').checked=false;
  const p=prefs();
- const hits=j.hits&&j.hits.length?j.hits:skillHits((j.title+' '+(j.desc||'')).toLowerCase(),p.skills);
- CURRENT.hits=hits;
+ let hits=skillHits((j.title+' '+(j.desc||'')).toLowerCase(),p.skills);
+ if(PROFILE&&PROFILE.skills.length)hits=hits.filter(h=>PROFILE.skills.includes(h));
+ CURRENT.hits=hits.length?hits:(j.hits||[]);
  const[tag]=sponsorSignal(j.title+' '+(j.desc||''));
  $('packOut').textContent=
 `APPLY PACK — ${j.title} @ ${j.company}
 ${j.loc||'Remote'} · ${j.score}% match · ${tag}
-Your matching skills: ${hits.join(', ')||'—'}
+Your matching skills: ${CURRENT.hits.join(', ')||'—'}
 
 Form answers (copy-paste):
 Name: ${PROFILE?PROFILE.name:''}
@@ -322,7 +337,7 @@ Email: ${PROFILE?PROFILE.email:''}
 Phone: ${PROFILE?PROFILE.phone:''}
 Work authorization: ${p.auth}
 Sponsorship needed: ${/Citizen|Green Card/.test(p.auth)?'No':'Yes — transfer/sponsorship'}
-Why me: ${hits.slice(0,5).join(', ')}${PROFILE&&PROFILE.years?' with '+PROFILE.years+'+ years of real experience':''}.
+Why me: ${CURRENT.hits.slice(0,5).join(', ')}${PROFILE&&PROFILE.years?' with '+PROFILE.years+'+ years of real experience':''}.
 
 Tick approve below, then download the tailored CV, copy answers, or open the apply page. Final Submit is your click.`;
  document.getElementById('step3').scrollIntoView({behavior:'smooth'});}
@@ -330,12 +345,14 @@ function needApprove(){if(!CURRENT){alert('Pick a job in Step 2 first.');return 
  if(!$('approve').checked){alert('Tick the approve box first — your CV must contain only true experience.');return false;}return true;}
 function tailoredText(){
  const p=prefs(),j=CURRENT,pr=PROFILE||{name:'Your Name',email:'',phone:'',years:'',text:''};
- return `${pr.name}\n${pr.email} · ${pr.phone} · ${p.city} · Work authorization: ${p.auth}\n\nSUMMARY — tailored for ${j.title} at ${j.company}\n${pr.years?pr.years+'+ years':'Experienced'} professional in ${(j.hits||[]).slice(0,6).join(', ')}. Proven delivery in contact center, conversational channels and QA leadership.\n\nCORE SKILLS (matched to this job)\n${(j.hits||[]).join(' · ')}\n\nEXPERIENCE\n${(pr.text||'Upload your CV in Step 1 to include your full experience here.').slice(0,3500)}\n\n— Tailored with Applyzly. Only true experience included; nothing invented.`;}
+ const matched=(j.hits||[]).slice(0,6);
+ return `${pr.name}\n${pr.email} · ${pr.phone} · ${p.city} · Work authorization: ${p.auth}\n\nSUMMARY — tailored for ${j.title} at ${j.company}\n${pr.years?pr.years+'+ years of experience':'Experienced professional'}${matched.length?' with skills matching this role: '+matched.join(', '):''}. Full experience below is taken from the uploaded CV.\n\nCORE SKILLS (matched to this job)\n${matched.join(' · ')||'See experience below'}\n\nEXPERIENCE\n${(pr.text||'Upload your CV in Step 1 to include your full experience here.').slice(0,6000)}\n\n— Tailored with Applyzly. Only true experience included; nothing invented.`;}
 function downloadTailored(){if(!needApprove())return;
  const blob=new Blob([tailoredText()],{type:'text/plain'});const u=URL.createObjectURL(blob);
- const a=document.createElement('a');a.href=u;a.download='CV-tailored-'+CURRENT.title.replace(/\W+/g,'-')+'.txt';a.click();URL.revokeObjectURL(u);}
-function copyPack(){if(!CURRENT){alert('Pick a job in Step 2 first.');return;}
- navigator.clipboard&&navigator.clipboard.writeText($('packOut').textContent);alert('Apply pack copied.');}
+ const a=document.createElement('a');a.href=u;a.download='CV-tailored-'+CURRENT.title.replace(/\W+/g,'-')+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);}
+async function copyPack(){if(!CURRENT){alert('Pick a job in Step 2 first.');return;}
+ try{await navigator.clipboard.writeText($('packOut').textContent);alert('Apply pack copied.');}
+ catch(e){const r=document.createRange();r.selectNodeContents($('packOut'));const s=getSelection();s.removeAllRanges();s.addRange(r);alert('Copy blocked by the browser — the pack text is selected, press Ctrl/Cmd+C.');}}
 function emailDraft(){if(!needApprove())return;const j=CURRENT,p=prefs();
  const subj=encodeURIComponent('Application — '+j.title+(PROFILE&&PROFILE.years?' | '+PROFILE.years+' yrs ':' | ')+(j.hits||[]).slice(0,3).join(', '));
  const body=encodeURIComponent(`Hello,\n\nI am applying for the ${j.title} role at ${j.company}. My background in ${(j.hits||[]).slice(0,5).join(', ')} matches your requirements.\nBased in ${p.city}${p.remote?', open to remote':''}. Work authorization: ${p.auth}. Tailored CV attached.\n\nHappy to discuss.\n${PROFILE?PROFILE.name:''}`);
@@ -343,13 +360,14 @@ function emailDraft(){if(!needApprove())return;const j=CURRENT,p=prefs();
 function openApply(){if(!needApprove())return;window.open(CURRENT.url,'_blank');}
 function trackCurrent(){if(!CURRENT){alert('Pick a job in Step 2 first.');return;}
  const tr=JSON.parse(localStorage.getItem('applyzly_tracker')||'[]');
+ if(tr.some(x=>x.u===CURRENT.url)){alert('Already in your tracker.');return;}
  tr.unshift({t:CURRENT.title,c:CURRENT.company,u:CURRENT.url,d:new Date().toISOString().slice(0,10),s:'To Apply'});
  localStorage.setItem('applyzly_tracker',JSON.stringify(tr));renderTracker();}
 function renderTracker(){
  const tr=JSON.parse(localStorage.getItem('applyzly_tracker')||'[]');
- $('tracker').innerHTML=tr.length?'<b>📋 Your tracker</b>'+tr.map((x,i)=>
-  `<div class="job"><b>${esc(x.t)}</b> — ${esc(x.c)} · ${x.d} · <a href="${esc(x.u)}" target="_blank" rel="noopener">link</a>
-   <select onchange="setStatus(${i},this.value)" style="width:auto;padding:6px">${['To Apply','Applied','Interview','Offer','Rejected'].map(s=>`<option ${s===x.s?'selected':''}>${s}</option>`).join('')}</select></div>`).join(''):'';}
+ $('tracker').innerHTML=tr.length?'<b>Your tracker</b>'+tr.map((x,i)=>
+  `<div class="job"><b>${esc(x.t)}</b><div class="meta">${esc(x.c)} · ${x.d} · <a href="${esc(x.u)}" target="_blank" rel="noopener">link</a></div>
+   <select onchange="setStatus(${i},this.value)" style="width:auto;padding:6px;margin-top:8px">${['To Apply','Applied','Interview','Offer','Rejected'].map(s=>`<option ${s===x.s?'selected':''}>${s}</option>`).join('')}</select></div>`).join(''):'';}
 function setStatus(i,v){const tr=JSON.parse(localStorage.getItem('applyzly_tracker')||'[]');tr[i].s=v;localStorage.setItem('applyzly_tracker',JSON.stringify(tr));}
 renderTracker();
 </script>
